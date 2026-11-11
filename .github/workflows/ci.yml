@@ -88,6 +88,10 @@ jobs:
           UMS_DB_HOST: 127.0.0.1
           UMS_DB_PORT: 3306
         run: |
+          # database.sql ships no usable password; seed the demo accounts the
+          # smoke suites sign in with (never do this on a real deployment).
+          php tools/set_password.php --demo
+
           php -S 127.0.0.1:8080 -t . > /tmp/hagmah-php-server.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
