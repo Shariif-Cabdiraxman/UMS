@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420" role="img" aria-labelledby="title desc">
+  <title id="title">Campus Enterprise workspace illustration</title>
+  <desc id="desc">An illustrated university dashboard with navigation, student metrics, faculty distribution and an action queue.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#15171d"/><stop offset="1" stop-color="#25212e"/></linearGradient>
+    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#242730"/><stop offset="1" stop-color="#1c1f27"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a78bfa" stroke-opacity=".09"/></pattern>
+    <clipPath id="outer"><rect width="1080" height="420" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#outer)">
+    <rect width="1080" height="420" fill="url(#bg)"/>
+    <rect width="1080" height="420" fill="url(#grid)"/>
+    <g font-family="Inter,Segoe UI,Arial,sans-serif">
+      <rect x="34" y="37" width="42" height="42" rx="12" fill="#a78bfa"/>
+      <g fill="none" stroke="#17131f" stroke-width="2.2" stroke-linejoin="round"><path d="m44 55 11-6 11 6-11 6z"/><path d="m44 61 11 6 11-6m-22 5 11 6 11-6"/></g>
+      <text x="34" y="125" fill="#f5f3ff" font-size="34" font-weight="700" letter-spacing="-1.7">Campus</text>
+      <text x="34" y="161" fill="#f5f3ff" font-size="34" font-weight="700" letter-spacing="-1.7">Enterprise</text>
+      <text x="35" y="194" fill="#b8b8c8" font-size="14">University administration</text>
+      <text x="35" y="215" fill="#b8b8c8" font-size="14">workspace</text>
+      <rect x="34" y="247" width="187" height="29" rx="14.5" fill="#a78bfa" fill-opacity=".14" stroke="#a78bfa" stroke-opacity=".4"/>
+      <circle cx="49" cy="261.5" r="3.5" fill="#a78bfa"/>
+      <text x="60" y="266" fill="#d9ccff" font-size="11" font-weight="600">LOCAL WORKSPACE</text>
+      <text x="35" y="375" fill="#88899b" font-size="11" letter-spacing="1.5">UMS / DASHBOARD</text>
+      <rect x="260" y="24" width="791" height="373" rx="14" fill="#181a21" stroke="#454552"/>
+      <path d="M260 60h791" stroke="#363844"/>
+      <circle cx="279" cy="42" r="4" fill="#f87171"/><circle cx="293" cy="42" r="4" fill="#fbbf24"/><circle cx="307" cy="42" r="4" fill="#34d399"/>
+      <text x="655" y="46" text-anchor="middle" fill="#9899aa" font-size="10">Campus Enterprise · Overview</text>
+      <path d="M405 60v337" stroke="#343642"/>
+      <text x="276" y="88" fill="#e9e6f5" font-size="13" font-weight="700">Campus</text>
+      <text x="276" y="103" fill="#9999ad" font-size="10">Enterprise</text>
+      <text x="276" y="132" fill="#858697" font-size="9" letter-spacing="1">WORKSPACE</text>
+      <rect x="271" y="141" width="124" height="27" rx="6" fill="#383144"/>
+      <g font-size="11" fill="#c6c5d3"><text x="295" y="158" fill="#e6dcff" font-weight="600">Overview</text><text x="295" y="188">Students</text><text x="295" y="215">Lecturers</text><text x="276" y="247" fill="#858697" font-size="9" letter-spacing="1">ACADEMIC</text><text x="295" y="270">Faculties</text><text x="295" y="296">Departments</text><text x="295" y="322">Courses</text><text x="276" y="354" fill="#858697" font-size="9" letter-spacing="1">OPERATIONS</text><text x="295" y="377">Enrollments</text></g>
+      <g fill="none" stroke="#a9a7bd" stroke-width="1.4"><rect x="279" y="150" width="9" height="9" rx="2"/><circle cx="283" cy="180" r="3"/><path d="M278 190q5-8 10 0m-10 24 5-7 5 7m-10 53h10v8h-10zm0 26h10v8h-10zm0 26h10v8h-10zm0 58h10v8h-10z"/></g>
+      <text x="425" y="88" fill="#f2f0f9" font-size="20" font-weight="700">Overview</text>
+      <g fill="url(#panel)" stroke="#373944">
+        <rect x="424" y="103" width="119" height="88" rx="8"/><rect x="551" y="103" width="119" height="88" rx="8"/><rect x="678" y="103" width="119" height="88" rx="8"/><rect x="805" y="103" width="120" height="88" rx="8"/>
+      </g>
+      <g font-size="10" fill="#b6b5c5"><text x="435" y="122">Students</text><text x="562" y="122">Faculties</text><text x="689" y="122">Courses</text><text x="816" y="122">Enrollments</text></g>
+      <g font-size="21" font-weight="700" fill="#f1eff9"><text x="435" y="148">60</text><text x="562" y="148">5</text><text x="689" y="148">5</text><text x="816" y="148">60</text></g>
+      <path d="M435 179l13-8 12 4 13-10 13 4 13-12 13 7 18-9" fill="none" stroke="#a78bfa" stroke-width="2"/>
+      <g fill="#60a5fa"><rect x="563" y="169" width="13" height="12" rx="2"/><rect x="582" y="161" width="13" height="20" rx="2"/><rect x="601" y="166" width="13" height="15" rx="2"/><rect x="620" y="157" width="13" height="24" rx="2"/><rect x="639" y="163" width="13" height="18" rx="2"/></g>
+      <g fill="#34d399"><rect x="690" y="170" width="13" height="11" rx="2"/><rect x="709" y="165" width="13" height="16" rx="2"/><rect x="728" y="160" width="13" height="21" rx="2"/><rect x="747" y="166" width="13" height="15" rx="2"/><rect x="766" y="158" width="13" height="23" rx="2"/></g>
+      <path d="M816 178l13-5 11 3 12-9 12 2 12-8 13 4 22-9" fill="none" stroke="#fbbf24" stroke-width="2"/>
+      <rect x="424" y="201" width="313" height="128" rx="9" fill="url(#panel)" stroke="#373944"/>
+      <text x="436" y="220" fill="#f0eef8" font-size="12" font-weight="700">Student distribution</text>
+      <text x="436" y="234" fill="#9696ab" font-size="9">Students by faculty</text>
+      <g transform="translate(494 280) rotate(-90)" fill="none" stroke-width="14">
+        <circle r="30" stroke="#a78bfa" stroke-dasharray="35 154" stroke-dashoffset="0"/>
+        <circle r="30" stroke="#60a5fa" stroke-dasharray="35 154" stroke-dashoffset="-38"/>
+        <circle r="30" stroke="#34d399" stroke-dasharray="35 154" stroke-dashoffset="-76"/>
+        <circle r="30" stroke="#fbbf24" stroke-dasharray="35 154" stroke-dashoffset="-114"/>
+        <circle r="30" stroke="#f87171" stroke-dasharray="35 154" stroke-dashoffset="-152"/>
+      </g>
+      <text x="494" y="284" text-anchor="middle" fill="#eeeafa" font-size="14" font-weight="700">60</text>
+      <g font-size="9" fill="#c6c5d3"><text x="560" y="255">Science &amp; Technology</text><text x="560" y="269">Business &amp; Economics</text><text x="560" y="283">Humanities</text><text x="560" y="297">Health Sciences</text><text x="560" y="311">Law</text></g>
+      <g><circle cx="550" cy="252" r="3" fill="#a78bfa"/><circle cx="550" cy="266" r="3" fill="#60a5fa"/><circle cx="550" cy="280" r="3" fill="#34d399"/><circle cx="550" cy="294" r="3" fill="#fbbf24"/><circle cx="550" cy="308" r="3" fill="#f87171"/></g>
+      <rect x="746" y="201" width="185" height="128" rx="9" fill="url(#panel)" stroke="#373944"/>
+      <text x="758" y="220" fill="#f0eef8" font-size="12" font-weight="700">Action queue</text>
+      <text x="758" y="234" fill="#9696ab" font-size="9">Grades to review</text>
+      <g fill="#343441"><rect x="758" y="243" width="161" height="22" rx="5"/><rect x="758" y="271" width="161" height="22" rx="5"/><rect x="758" y="299" width="161" height="20" rx="5"/></g>
+      <g fill="#c6c5d3" font-size="9"><text x="770" y="257">Pending review</text><text x="770" y="285">Pending review</text><text x="770" y="312">Pending review</text></g>
+      <rect x="424" y="339" width="507" height="45" rx="8" fill="url(#panel)" stroke="#373944"/>
+      <text x="436" y="357" fill="#f0eef8" font-size="12" font-weight="700">Enrollment activity</text>
+      <path d="M436 367h482" stroke="#383a45"/>
+      <text x="436" y="379" fill="#9696ab" font-size="9">Student</text><text x="650" y="379" fill="#9696ab" font-size="9">Course</text><text x="812" y="379" fill="#9696ab" font-size="9">Status</text>
+    </g>
+  </g>
+</svg>
