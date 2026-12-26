@@ -1,6 +1,5 @@
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -10,7 +9,6 @@ const page=await browser.newPage({viewport:{width:1920,height:1080}});
 const errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 const base=process.env.PREVIEW_URL??'http://127.0.0.1:3001';
-await mkdir('test-results/hexon',{recursive:true});
 const routes=['/','/students','/lecturers','/faculties','/departments','/courses','/enrollments','/grades','/announcements'];
 try {
  for(const route of routes){
@@ -22,11 +20,9 @@ try {
    assert.equal(await page.locator('[aria-current="page"]').count(),1,route+' active navigation');
    assert.ok(await page.locator('.directory-table').isVisible(),route+' table');
   }
-  await page.screenshot({path:'test-results/hexon/'+(route.slice(1)||'overview')+'.png',fullPage:true});
   if(route!=='/'){
    await page.getByRole('button',{name:/^Add /}).click();
    assert.ok(await page.getByRole('dialog').isVisible(),route+' create dialog');
-   if(['/students','/grades','/announcements'].includes(route))await page.screenshot({path:'test-results/hexon/'+route.slice(1)+'-dialog.png'});
    await page.getByRole('button',{name:'Cancel',exact:true}).click();
    await page.getByRole('dialog').waitFor({state:'hidden'});
    const row=page.locator('.directory-table tbody tr').first();
@@ -53,7 +49,6 @@ try {
  await page.getByRole('link',{name:'Courses',exact:true}).click();
  await page.getByRole('heading',{name:'Courses',exact:true}).waitFor();
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'mobile overflow');
- await page.screenshot({path:'test-results/hexon/mobile-courses.png',fullPage:true});
  for(const route of routes){
   await page.goto(base+route,{waitUntil:'domcontentloaded'});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'mobile overflow '+route);

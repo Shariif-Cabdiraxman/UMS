@@ -1,6 +1,5 @@
 import { chromium } from '@playwright/test';
 import { existsSync } from 'node:fs';
-import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 const cached=join(process.env.LOCALAPPDATA??'','ms-playwright','chromium-1255','chrome-win64','chrome.exe');
@@ -8,7 +7,6 @@ const browser=await chromium.launch({headless:true,...(existsSync(cached)?{execu
 const page=await browser.newPage({viewport:{width:1440,height:900}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const base=process.env.PREVIEW_URL??'http://127.0.0.1:3001';
-await mkdir('test-results/motion',{recursive:true});
 try {
  await page.goto(base,{waitUntil:'networkidle'});
  const toggle=page.getByRole('button',{name:'Toggle navigation'});
@@ -48,7 +46,6 @@ try {
  await page.getByRole('menuitem',{name:'View details'}).click();
  assert.ok(await page.getByRole('dialog').isVisible());
  await page.getByRole('dialog').evaluate(e=>Promise.all(e.getAnimations().map(a=>a.finished)));
- await page.screenshot({path:'test-results/motion/student-drawer.png'});
  await page.keyboard.press('Escape');
  await page.getByRole('dialog').waitFor({state:'hidden'});
  await page.getByRole('button',{name:'Add student'}).click();
