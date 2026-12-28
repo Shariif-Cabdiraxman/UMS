@@ -50,7 +50,7 @@ npm run dev
 
 Open [http://127.0.0.1:3001](http://127.0.0.1:3001). On first use, the app creates `data/campus.sqlite` and seeds fictional records. Subsequent starts use the same database.
 
-For a production build of the local preview, run `npm run build` followed by `npm run start`.
+For a production build of the local preview, run `npm run build` followed by `npm run start`. Both default commands bind to the loopback interface.
 
 ## Workspace
 
@@ -145,6 +145,9 @@ The database enforces unique student emails and course codes, one enrollment per
 | `CAMPUS_DATABASE_PATH` | `data/campus.sqlite` | Override the SQLite file path |
 | `PREVIEW_URL` | `http://127.0.0.1:3001` | Target for visual and motion audits |
 | `CAMPUS_AUDIT` | Unset | Enable the isolated audit response header when the database path ends in `audit-only.sqlite` |
+| `CAMPUS_HTTPS` | Unset | Set to `1` at build time to send HSTS through a trusted HTTPS proxy |
+
+The app sends framing, content-type, referrer, permissions and cross-origin security headers. Its content security policy allows inline scripts and styles required by the current Next.js rendering setup. Development also permits evaluation and WebSocket connections for tooling.
 
 Use an existing writable parent directory for a custom database path. Back up the database before changing or replacing local data. Removing it while the app is stopped causes a fresh seed on the next start and permanently discards its local changes unless backed up.
 
@@ -155,7 +158,7 @@ Use an existing writable parent directory for a custom database path. Back up th
 | `npm run dev` | Start the development server on port 3001 |
 | `npm run build` | Create the production build |
 | `npm run start` | Serve the production build on port 3001 |
-| `npx tsc --noEmit` | Check TypeScript types |
+| `npm run typecheck` | Check TypeScript types |
 | `npm run test:visual` | Check routes, dialogs, filtering, sorting and mobile layout |
 | `npm run test:motion` | Check navigation, selection, pagination, dialogs, charts and reduced motion |
 
@@ -196,6 +199,8 @@ In another terminal, run `node tests/mutation-audit.mjs`. The test checks the is
 ## Scope and safety
 
 This preview supports local exploration and development. Authentication, server-side role enforcement, record deletion, a student portal and PostgreSQL deployment remain unimplemented. Production use requires access controls, data protection, backups and a deployment review. Do not expose the current app publicly.
+
+See [Contributing](CONTRIBUTING.md) and the [security policy](SECURITY.md) for verification and reporting guidance.
 
 ---
 
