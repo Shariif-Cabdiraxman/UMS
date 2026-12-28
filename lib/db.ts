@@ -17,9 +17,10 @@ function open() {
   CREATE TABLE IF NOT EXISTS announcements(id INTEGER PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Draft', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
   CREATE INDEX IF NOT EXISTS enrollment_student ON enrollments(student_id);
   `);
-  if (!(db.prepare('SELECT count(*) AS n FROM faculties').get() as {n:number}).n) {
-    db.exec('BEGIN');
-    try {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    // Check after acquiring the write lock so concurrent workers cannot seed twice.
+    if (!(db.prepare('SELECT count(*) AS n FROM faculties').get() as {n:number}).n) {
       const faculties=['Science & Technology','Business & Economics','Humanities','Health Sciences','Law'];
       const f=db.prepare('INSERT INTO faculties(name) VALUES (?)'); faculties.forEach(n=>f.run(n));
       const d=db.prepare('INSERT INTO departments(name,faculty_id) VALUES (?,?)');
@@ -42,12 +43,16 @@ function open() {
       const a=db.prepare('INSERT INTO announcements(title,body,status) VALUES (?,?,?)');
       a.run('Semester registration is open','Students can now register for courses.','Published');
       a.run('Library opening hours','Check the library schedule for exam preparation.','Published');
-      db.exec('COMMIT');
-    } catch(e) { db.exec('ROLLBACK'); throw e; }
-  }
+    }
+    db.exec('COMMIT');
+  } catch(e) { db.exec('ROLLBACK'); throw e; }
   return db;
 }
 export const db=globalDb.campusDb ?? (globalDb.campusDb=open());
 export type Row = Record<string,string|number|null>;
 export const rows=(sql:string)=>(db.prepare(sql).all() as Row[]).map(row=>({...row}));
-export const count=(table:string)=>Number((db.prepare('SELECT count(*) AS n FROM '+table).get() as {n:number}).n);
+const tables=new Set(['faculties','departments','students','lecturers','courses','enrollments','grades','announcements']);
+export const count=(table:string)=>{
+  if(!tables.has(table))throw new Error('Unknown table');
+  return Number((db.prepare('SELECT count(*) AS n FROM '+table).get() as {n:number}).n);
+};

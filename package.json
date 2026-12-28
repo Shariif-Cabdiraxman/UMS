@@ -4,11 +4,12 @@
   "description": "",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3001",
+    "dev": "next dev -H 127.0.0.1 -p 3001",
     "build": "next build",
-    "start": "next start -p 3001",
+    "start": "next start -H 127.0.0.1 -p 3001",
     "test:visual": "node tests/hexon-audit.mjs",
-    "test:motion": "node tests/motion-audit.mjs"
+    "test:motion": "node tests/motion-audit.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
